@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.22)
-project(DinoEQ VERSION 0.1.0 LANGUAGES C CXX)
+project(DinoEQ VERSION 0.2.0 LANGUAGES C CXX)
 # The one place the plugin's name is set. The codes and bundle ID below stay the same
 # if the name changes, because Logic uses them to find the plugin in saved songs.
-set(EQ_NAME "Dino EQ1")
+set(EQ_NAME "DINO")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

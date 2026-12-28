@@ -1,9 +1,9 @@
-# Dino EQ1
+# DINO
 
 Six band dynamic EQ for Logic Pro (AU), also VST3 and Standalone. By Elijah Tenta.
 
 ## Build on the Mac
-Run `./build-mac.sh`. It builds the AU, puts it in `~/Library/Audio/Plug-Ins/Components`, and runs Apple's `auval` check.
+Run `./build-mac.sh`. It builds the AU, puts it in `~/Library/Audio/Plug-Ins/Components`, and runs Apple's `auval` check. Up to version 0.1.0 the plugin was called Dino EQ1; the script takes that copy out, and songs saved with it open with DINO.
 
 ## Controls
 - **Freq, Gain, Width:** a normal EQ band. A higher Width number is narrower.

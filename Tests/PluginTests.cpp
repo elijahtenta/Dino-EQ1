@@ -97,6 +97,31 @@ int main (int argc, char** argv)
             if (inst) { inst->prepareToPlay (48000, 256); AudioBuffer<float> b (2, 256); int64 pos = 0; bool ok = true; for (int k = 0; k < 400; ++k) { fillMix (b, pos, 48000, rnd); auto dry = b; inst->processBlock (b, midi); for (int n = 0; n < 256; ++n) ok &= std::abs (b.getSample (0, n) - dry.getSample (0, n)) < 1.0e-6f; } check (ok, "fresh from the host, it passes sound through untouched"); std::unique_ptr<AudioProcessorEditor> x (inst->createEditorIfNeeded()); check (x != nullptr && x->getWidth() > 500, "a host can open its window"); x.reset(); inst->releaseResources(); }
         }
     }
+    // Songs saved with an older build must open in this one: same plugin to the host, same settings.
+    if (argc > 3)
+    {
+        VST3PluginFormat format; std::unique_ptr<AudioPluginInstance> made[2]; int ids[2] {}; String names[2];
+        for (int i = 0; i < 2; ++i)
+        {
+            OwnedArray<PluginDescription> found; String error; format.findAllTypesForFile (found, argv[i == 0 ? 3 : 2]);
+            if (found.size() == 1) { ids[i] = found[0]->uniqueId; names[i] = found[0]->name + " " + found[0]->version; made[i] = format.createInstanceFromDescription (*found[0], 48000, 256, error); }
+        }
+        if (made[0] != nullptr && made[1] != nullptr)
+        {
+            auto &a = *made[0], &b = *made[1];
+            check (ids[0] == ids[1], "a host sees " + names[0] + " and " + names[1] + " as the same plugin");
+            Random r (12); AudioBuffer<float> buf (2, 256); MemoryBlock saved; float worst = 0;
+            for (auto* i : { &a, &b }) i->prepareToPlay (48000, 256);
+            for (auto* q : a.getParameters()) q->setValueNotifyingHost (r.nextFloat() > 0.5f ? 0.8f : 0.3f);
+            buf.clear(); a.processBlock (buf, midi);
+            a.getStateInformation (saved); b.setStateInformation (saved.getData(), (int) saved.getSize());
+            buf.clear(); b.processBlock (buf, midi);
+            const int n = a.getParameters().size();
+            for (int i = 0; i < jmin (n, b.getParameters().size()); ++i) { const auto ta = a.getParameters()[i]->getCurrentValueAsText(), tb = b.getParameters()[i]->getCurrentValueAsText(); if (ta != tb) { worst = 1; std::cout << "      " << a.getParameters()[i]->getName (40) << ": " << ta << " -> " << tb << std::endl; } }
+            check (worst == 0 && n == b.getParameters().size() && n >= 56, "all settings saved in " + names[0] + " come back in " + names[1]);
+        }
+        else check (false, "both builds load for the comparison");
+    }
     std::cout << (failures ? "SOME CHECKS FAILED: " : "ALL CHECKS PASSED: ") << failures << " failed" << std::endl;
     return failures != 0;
 }
