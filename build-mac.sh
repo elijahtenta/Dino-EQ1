@@ -5,7 +5,9 @@ set -e
 cd "$(dirname "$0")"
 command -v cmake >/dev/null || { echo "CMake is missing. Install it, then run this again."; exit 1; }
 xcode-select -p >/dev/null 2>&1 || { echo "Xcode or its command line tools are missing."; exit 1; }
-BUILD="${TMPDIR:-/tmp}/dino-eq-build"
+# A folder of its own for each version, so no setting from an older build is carried over.
+VERSION="$(sed -n 's/^project(DinoEQ VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)"
+BUILD="${TMPDIR:-/tmp}/dino-eq-build-$VERSION"
 cmake -S . -B "$BUILD" -DCMAKE_BUILD_TYPE=Release
 cmake --build "$BUILD" --config Release --target DinoEQ_AU --parallel
 
@@ -23,4 +25,4 @@ fi
 # macOS keeps a list of plug-ins, so ask it to look again.
 killall -9 AudioComponentRegistrar 2>/dev/null || true
 auval -v aufx Dino Eltn
-echo "Done. Quit and reopen Logic, then look under Audio Units > Elijah Tenta > DINO."
+echo "Done. Quit and reopen Logic, then look under Audio Units > Feedem Music Inc > DINO."

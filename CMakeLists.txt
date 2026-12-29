@@ -1,12 +1,14 @@
 cmake_minimum_required(VERSION 3.22)
-project(DinoEQ VERSION 0.2.0 LANGUAGES C CXX)
+# These two must come before project(). They let one build run on Apple silicon and Intel Macs, macOS 12 and later.
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Oldest macOS the plugin runs on")
+set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Mac chips to build for")
+project(DinoEQ VERSION 0.4.1 LANGUAGES C CXX)
 # The one place the plugin's name is set. The codes and bundle ID below stay the same
 # if the name changes, because Logic uses them to find the plugin in saved songs.
 set(EQ_NAME "DINO")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_OSX_DEPLOYMENT_TARGET "11.0" CACHE STRING "Oldest macOS supported")
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "" FORCE)
 endif()
@@ -22,7 +24,7 @@ if(APPLE)
 endif()
 
 juce_add_plugin(DinoEQ
-  COMPANY_NAME "Elijah Tenta"
+  COMPANY_NAME "Feedem Music Inc"
   BUNDLE_ID "com.elijahtenta.dinoeq"
   PLUGIN_MANUFACTURER_CODE Eltn
   PLUGIN_CODE Dino
@@ -38,7 +40,7 @@ juce_add_plugin(DinoEQ
   COPY_PLUGIN_AFTER_BUILD ${APPLE})
 
 juce_add_binary_data(DinoEQAssets SOURCES
-  Assets/background.jpg Assets/Oswald-Medium.ttf Assets/JosefinSans-Bold.ttf)
+  Assets/background.jpg Assets/keys-lit.jpg Assets/top-keys-lit.jpg Assets/ribs.jpg Assets/Oswald-Medium.ttf)
 
 target_sources(DinoEQ PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
 target_compile_definitions(DinoEQ PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
