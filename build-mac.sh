@@ -25,4 +25,4 @@ fi
 # macOS keeps a list of plug-ins, so ask it to look again.
 killall -9 AudioComponentRegistrar 2>/dev/null || true
 auval -v aufx Dino Eltn
-echo "Done. Quit and reopen Logic, then look under Audio Units > Feedem Music Inc > DINO."
+echo "Done. Quit and reopen Logic, then look under Audio Units > Lighthouse Soundz > DINO."

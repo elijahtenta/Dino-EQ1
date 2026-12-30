@@ -5,6 +5,11 @@ Six band dynamic EQ for Logic Pro (AU), also VST3 and Standalone. By Elijah Tent
 ## Build on the Mac
 Run `./build-mac.sh`. It builds the AU, puts it in `~/Library/Audio/Plug-Ins/Components`, and runs Apple's `auval` check. Up to version 0.1.0 the plugin was called Dino EQ1; the script takes that copy out, and songs saved with it open with DINO. It runs on Apple silicon and Intel Macs with macOS 12 or later.
 
+## Changes in 0.4.2
+
+- The maker's name in Logic and other apps is Lighthouse Soundz. In the plugin menu, look under Audio Units > Lighthouse Soundz.
+- The sound, window, controls and settings are the same, songs open as they were, and saved presets stay in the same folder.
+
 ## Changes in 0.4.1
 
 - The maker's name in Logic and other apps is Feedem Music Inc. In the plugin menu, look under Audio Units > Feedem Music Inc.

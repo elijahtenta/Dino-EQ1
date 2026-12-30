@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.22)
 # These two must come before project(). They let one build run on Apple silicon and Intel Macs, macOS 12 and later.
 set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "Oldest macOS the plugin runs on")
 set(CMAKE_OSX_ARCHITECTURES "arm64;x86_64" CACHE STRING "Mac chips to build for")
-project(DinoEQ VERSION 0.4.1 LANGUAGES C CXX)
+project(DinoEQ VERSION 0.4.2 LANGUAGES C CXX)
 # The one place the plugin's name is set. The codes and bundle ID below stay the same
 # if the name changes, because Logic uses them to find the plugin in saved songs.
 set(EQ_NAME "DINO")
@@ -24,7 +24,7 @@ if(APPLE)
 endif()
 
 juce_add_plugin(DinoEQ
-  COMPANY_NAME "Feedem Music Inc"
+  COMPANY_NAME "Lighthouse Soundz"
   BUNDLE_ID "com.elijahtenta.dinoeq"
   PLUGIN_MANUFACTURER_CODE Eltn
   PLUGIN_CODE Dino
